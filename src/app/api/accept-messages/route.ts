@@ -19,12 +19,12 @@ export async function POST(request: Request) {
   }
 
   const userId = user._id;
-  const { acceptMessage } = request.json();
+  const { acceptMessages } = await request.json();
 
   try {
     const updatedUser = await UserModel.findByIdAndUpdate(
       userId,
-      { isAcceptingMessages: acceptMessage },
+      { isAcceptingMessages: acceptMessages },
       { new: true },
     );
     if (!updatedUser) {
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
   }
 }
 
-export async function GET(request: Request) {
+export async function GET() {
   await connectDB();
   const session = await getServerSession(authOptions);
   const user = session?.user as User;

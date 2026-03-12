@@ -21,7 +21,7 @@ export async function POST(request: Request) {
           success: false,
           message: "User not found",
         },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -34,13 +34,12 @@ export async function POST(request: Request) {
           success: false,
           message: "Invalid verification code",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     // 3️⃣ Check expiry
-    const isCodeNotExpired =
-      new Date(user.verifyCodeExpires) > new Date();
+    const isCodeNotExpired = new Date(user.verifyCodeExpires) > new Date();
 
     if (!isCodeNotExpired) {
       return Response.json(
@@ -48,7 +47,7 @@ export async function POST(request: Request) {
           success: false,
           message: "Verification code expired. Please signup again.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -62,7 +61,7 @@ export async function POST(request: Request) {
         success: true,
         message: "User verified successfully",
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     console.error("Error verifying code:", error);
@@ -72,7 +71,7 @@ export async function POST(request: Request) {
         success: false,
         message: "Something went wrong while verifying code",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
