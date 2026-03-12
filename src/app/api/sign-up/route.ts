@@ -4,15 +4,6 @@ import { UserModel } from "@/model/User";
 import bcrypt from "bcryptjs";
 import { success } from "zod";
 
-//   name: string;
-//   email: string;
-//   password: string;
-//   verifyCode: string;
-//   verifyCodeExpires: Date;
-//   isVerified: boolean;
-//   isAcceptingMessages: boolean;
-//   messages: IMessage[];
-
 export async function POST(request: Request) {
   try {
     await connectDB();
@@ -49,6 +40,7 @@ export async function POST(request: Request) {
           { status: 400 },
         );
       } else {
+        console.log("existingUserByEmail-->", existingUserByEmail)
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
         existingUserByEmail.password = hashedPassword;
@@ -61,7 +53,7 @@ export async function POST(request: Request) {
       const salt = await bcrypt.genSalt(10);
       const hashedPassword = await bcrypt.hash(password, salt);
       const newUser = new UserModel({
-        name: username,
+        username: username,
         email: email,
         password: hashedPassword,
         verifyCode,

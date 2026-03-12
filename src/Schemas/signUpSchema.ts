@@ -7,7 +7,11 @@ export const useNameValidation = z
   .regex(/^[a-zA-Z0-9]+$/, "Name can only contain letters and numbers");
 
 export const signupSchema = z.object({
-  name: useNameValidation,
+  username: useNameValidation,
   email: z.string().email("Invalid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+});
+export const signinSchema = z.object({
+  identifier: z.string().email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
